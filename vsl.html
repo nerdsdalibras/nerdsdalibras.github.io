@@ -664,8 +664,8 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
                checkoutEm: now, vslClicouCTA: true, oferta: 'curso', createdAt: now, updatedAt: now };
     }
     // sendBeacon garante o envio mesmo navegando pro checkout logo em seguida
-    var payload = Object.assign({}, lead, window.NDLWaConsent ? NDLWaConsent.fields('waConsentBox','vsl') : {});
-    try { navigator.sendBeacon(_SHEETS_URL, JSON.stringify(payload)); } catch(_) {}
+    if(window.NDLWaConsent) NDLWaConsent.record('waConsentBox','vsl',wpp,sid);
+    try { navigator.sendBeacon(_SHEETS_URL, JSON.stringify(lead)); } catch(_) {}
     window.location.href = _KIWIFY_CHECKOUT;
     return false;
   }
@@ -796,7 +796,7 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
 </div>
 
 <script src="js/tracking.js"></script>
-<script src="/js/wa-consent.js?v=2027.1"></script>
-<script>if(window.NDLWaConsent) NDLWaConsent.mount("waConsentBox", _SHEETS_URL);</script>
+<script src="/js/wa-consent.js?v=2027.2"></script>
+<script>if(window.NDLWaConsent) NDLWaConsent.mount("waConsentBox");</script>
 </body>
 </html>

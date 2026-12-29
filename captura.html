@@ -70,7 +70,7 @@
   </div>
 
   <script src="config.js"></script>
-  <script src="/js/wa-consent.js?v=2027.1"></script>
+  <script src="/js/wa-consent.js?v=2027.2"></script>
   <script>
     var p = new URLSearchParams(location.search);
     var grupo    = (p.get('grupo') || '').toLowerCase();
@@ -88,7 +88,7 @@
     if (badges[grupo]) document.getElementById('badge').textContent = badges[grupo];
     if (pedeWpp) document.getElementById('wpp-wrap').style.display = 'block';
     var isCourseCheckout = grupo === 'curso' && /^https:\/\/pay\.kiwify\.com\.br\//i.test(redirect || '');
-    if (pedeWpp && isCourseCheckout && window.NDLWaConsent) NDLWaConsent.mount('waConsentBox', CONFIG.SHEETS_URL);
+    if (pedeWpp && isCourseCheckout && window.NDLWaConsent) NDLWaConsent.mount('waConsentBox');
 
     function enviar(){
       var nome = (document.getElementById('nome').value||'').trim();
@@ -103,10 +103,9 @@
       var url = CONFIG.SHEETS_URL + '?action=captureLead&grupo=' + encodeURIComponent(grupo)
         + '&nome=' + encodeURIComponent(nome) + '&email=' + encodeURIComponent(email)
         + '&whatsapp=' + encodeURIComponent(wpp) + '&origem=' + encodeURIComponent(origem)
-        + (isCourseCheckout ? '&checkout=1' : '')
-        + (window.NDLWaConsent ? NDLWaConsent.query('waConsentBox','captura-curso') : '');
-      fetch(url, { redirect:'follow' })
-        .then(function(r){ return r.json(); })
+        + (isCourseCheckout ? '&checkout=1' : '');
+      if (isCourseCheckout && window.NDLWaConsent) NDLWaConsent.record('waConsentBox','captura-curso',wpp);
+      fetch(url, { redirect:'follow' }).then(function(r){ return r.json(); })
         .then(function(){ concluir(); })
         .catch(function(){ concluir(); });
     }
