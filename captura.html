@@ -63,12 +63,14 @@
         <label>Seu WhatsApp</label>
         <input id="whatsapp" type="tel" placeholder="(00) 00000-0000" inputmode="tel"/>
       </div>
+      <div id="waConsentBox" hidden style="margin-bottom:10px"></div>
       <button id="btn" onclick="enviar()">Quero garantir 💜</button>
     </div>
     <div class="foot">Nerds da Libras · Profa. Lorena</div>
   </div>
 
   <script src="config.js"></script>
+  <script src="/js/wa-consent.js?v=2027.1"></script>
   <script>
     var p = new URLSearchParams(location.search);
     var grupo    = (p.get('grupo') || '').toLowerCase();
@@ -85,6 +87,8 @@
     if (btnTxt) document.getElementById('btn').textContent = btnTxt;
     if (badges[grupo]) document.getElementById('badge').textContent = badges[grupo];
     if (pedeWpp) document.getElementById('wpp-wrap').style.display = 'block';
+    var isCourseCheckout = grupo === 'curso' && /^https:\/\/pay\.kiwify\.com\.br\//i.test(redirect || '');
+    if (pedeWpp && isCourseCheckout && window.NDLWaConsent) NDLWaConsent.mount('waConsentBox', CONFIG.SHEETS_URL);
 
     function enviar(){
       var nome = (document.getElementById('nome').value||'').trim();
@@ -98,7 +102,9 @@
 
       var url = CONFIG.SHEETS_URL + '?action=captureLead&grupo=' + encodeURIComponent(grupo)
         + '&nome=' + encodeURIComponent(nome) + '&email=' + encodeURIComponent(email)
-        + '&whatsapp=' + encodeURIComponent(wpp) + '&origem=' + encodeURIComponent(origem);
+        + '&whatsapp=' + encodeURIComponent(wpp) + '&origem=' + encodeURIComponent(origem)
+        + (isCourseCheckout ? '&checkout=1' : '')
+        + (window.NDLWaConsent ? NDLWaConsent.query('waConsentBox','captura-curso') : '');
       fetch(url, { redirect:'follow' })
         .then(function(r){ return r.json(); })
         .then(function(){ concluir(); })

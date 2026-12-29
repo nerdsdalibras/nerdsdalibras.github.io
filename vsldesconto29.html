@@ -689,7 +689,8 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
                checkoutEm: now, vslClicouCTA: true, oferta: 'curso', createdAt: now, updatedAt: now };
     }
     // sendBeacon garante o envio mesmo navegando pro checkout logo em seguida
-    try { navigator.sendBeacon(_SHEETS_URL, JSON.stringify(lead)); } catch(_) {}
+    var payload = Object.assign({}, lead, window.NDLWaConsent ? NDLWaConsent.fields('waConsentBox','vsl-desconto29') : {});
+    try { navigator.sendBeacon(_SHEETS_URL, JSON.stringify(payload)); } catch(_) {}
     window.location.href = _KIWIFY_CHECKOUT;
     return false;
   }
@@ -806,6 +807,7 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
       style="width:100%;padding:13px 14px;margin-bottom:10px;border:1.5px solid #d1d5db;border-radius:11px;font-size:1rem;box-sizing:border-box;outline:none"/>
     <input id="ckEmail" type="email" inputmode="email" placeholder="Seu melhor e-mail" autocomplete="email"
       style="width:100%;padding:13px 14px;margin-bottom:6px;border:1.5px solid #d1d5db;border-radius:11px;font-size:1rem;box-sizing:border-box;outline:none"/>
+    <div id="waConsentBox" hidden style="margin:8px 0"></div>
     <div id="ckErr" style="display:none;color:#dc2626;font-size:.82rem;margin:4px 0 6px;font-weight:600"></div>
     <button onclick="enviarFormCheckout(event)"
       style="width:100%;margin-top:10px;padding:15px;border:none;border-radius:12px;background:#22c55e;color:#fff;font-size:1.02rem;font-weight:800;cursor:pointer">
@@ -819,5 +821,7 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
 </div>
 
 <script src="js/tracking.js"></script>
+<script src="/js/wa-consent.js?v=2027.1"></script>
+<script>if(window.NDLWaConsent) NDLWaConsent.mount("waConsentBox", _SHEETS_URL);</script>
 </body>
 </html>

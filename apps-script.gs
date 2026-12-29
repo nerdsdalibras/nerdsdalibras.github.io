@@ -120,6 +120,56 @@ const NEW_COLS = [
   'tempoNoQuiz','updatedAt'
 ];
 
+// Consentimentos de WhatsApp ficam em uma aba privada da planilha do CRM.
+// Não retornamos esse histórico no endpoint público legado getLeads.
+const WA_CONSENT_TAB = 'Consentimentos WhatsApp';
+const WA_CONSENT_VERSION = 'escola-wa-2027-01';
+const WA_CONSENT_COPY = 'Quero receber pelo WhatsApp da Escola da Libras (Nerds da Libras) ajuda com minha inscrição, informações e ofertas do curso. Posso cancelar a qualquer momento.';
+const WA_CONSENT_SOURCES = ['escoladalibras','afiliados-modelo','afiliados-cris','vsl','vsl-desconto29','captura-curso'];
+function _waConsentPhone(value) {
+  var phone = String(value || '').replace(/\D/g, '');
+  if (phone.length === 10 || phone.length === 11) phone = '55' + phone;
+  return /^55[1-9][0-9][0-9]{8,9}$/.test(phone) ? phone : '';
+}
+function _recordWaConsent(choice, source, version, phone, sessionId) {
+  phone = _waConsentPhone(phone);
+  if (!phone || (choice !== 'yes' && choice !== 'no') ||
+      version !== WA_CONSENT_VERSION || WA_CONSENT_SOURCES.indexOf(source) < 0) return false;
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var tab = ss.getSheetByName(WA_CONSENT_TAB);
+    if (!tab) {
+      tab = ss.insertSheet(WA_CONSENT_TAB);
+      tab.appendRow(['Registrado em (servidor)','WhatsApp E.164','Escolha','Origem','Versão termo','Texto apresentado','Sessão CRM']);
+      tab.setFrozenRows(1);
+      tab.getRange('B:B').setNumberFormat('@');
+    }
+    // Guardamos apenas os identificadores necessários; texto e timestamp controlados pelo servidor.
+    // Campos arbitrários nunca entram no histórico como fórmulas de planilha.
+    var sid = String(sessionId || '');
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,127}$/.test(sid)) sid = '';
+    tab.appendRow([new Date().toISOString(), phone, choice === 'yes' ? 'AUTORIZADO' : 'NÃO AUTORIZADO', source, version, WA_CONSENT_COPY, sid]);
+    return true;
+  } finally { lock.releaseLock(); }
+}
+function _waConsentLatest() {
+  var latest = Object.create(null);
+  var tab = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(WA_CONSENT_TAB);
+  if (!tab || tab.getLastRow() < 2) return latest;
+  // A aba pode receber revogações pelo administrador. A última escolha válida
+  // por número completo prevalece; registros antigos e desconhecidos não autorizam.
+  var rows = tab.getRange(2, 1, tab.getLastRow()-1, 7).getValues();
+  for (var i=0;i<rows.length;i++) {
+    var row=rows[i], phone=_waConsentPhone(row[1]), at=new Date(row[0]).getTime();
+    if (!phone || !isFinite(at) || (latest[phone] && latest[phone].at > at)) continue;
+    var ok = row[2] === 'AUTORIZADO' && row[4] === WA_CONSENT_VERSION &&
+      WA_CONSENT_SOURCES.indexOf(String(row[3])) >= 0 && row[5] === WA_CONSENT_COPY;
+    latest[phone] = {allowed:ok, at:at};
+  }
+  return latest;
+}
 // ── ENTRADA POST ──────────────────────────────────
 function doPost(e) {
   try {
@@ -180,8 +230,14 @@ function doPost(e) {
 
     // Dados do lead vindo do quiz / beacon do VSL
     if (data.sessionId || data.nome) {
-      upsertLead(data);
-      return respond({ ok: true, source: 'lead' });
+      var leadRow = upsertLead(data);
+      var consentRecorded = false;
+      if (data.waConsentChoice && data.clicouCheckout === true && data.oferta === 'curso') {
+        try {
+          consentRecorded = _recordWaConsent(data.waConsentChoice, data.waConsentSource, data.waConsentVersion, data.whatsapp, data.sessionId);
+        } catch (err) { Logger.log('Falha no registro de consentimento de WhatsApp'); }
+      }
+      return respond({ ok: true, source: 'lead', consentRecorded:consentRecorded });
     }
 
     _logWebhook('desconhecido', raw);
@@ -209,7 +265,7 @@ function _logWebhook(source, raw) {
 // ── ENTRADA GET (dashboard busca leads) ──────────
 function doGet(e) {
   const action = (e.parameter && e.parameter.action) || '';
-  if (action === 'getCrmCapabilities') return respond({newsletterScoped:true, version:'2027.1'});
+  if (action === 'getCrmCapabilities') return respond({newsletterScoped:true, version:'2027.2', whatsappConsentVersion:WA_CONSENT_VERSION});
   if (action === 'getLeads') {
     return respond(getAllLeads());
   }
@@ -239,7 +295,7 @@ function doGet(e) {
   }
   // Formulário de página → cria lead no GRUPO certo (curso/mentoria/ebook)
   if (action === 'captureLead') {
-    return respond(captureLead(e.parameter.grupo, e.parameter.nome, e.parameter.email, e.parameter.whatsapp, e.parameter.origem, e.parameter.checkout, e.parameter.afiliado, e.parameter.afiliadoNome));
+    return respond(captureLead(e.parameter.grupo, e.parameter.nome, e.parameter.email, e.parameter.whatsapp, e.parameter.origem, e.parameter.checkout, e.parameter.afiliado, e.parameter.afiliadoNome, e.parameter.waConsentChoice, e.parameter.waConsentSource, e.parameter.waConsentVersion));
   }
   if (action === 'aiAnalyze') {
     return respond(aiAnalyze(e.parameter.data));
@@ -1398,7 +1454,7 @@ function getCampanhaLeads(campId) {
 }
 
 // ── CAPTURA DE LEAD POR PÁGINA (grupo Curso/Mentoria/Ebook) ──
-function captureLead(grupo, nome, email, whatsapp, origem, checkout, afiliado, afiliadoNome) {
+function captureLead(grupo, nome, email, whatsapp, origem, checkout, afiliado, afiliadoNome, consentChoice, consentSource, consentVersion) {
   grupo = String(grupo || '').toLowerCase();
   email = String(email || '').toLowerCase().trim();
   var phone = String(whatsapp || '').replace(/\D/g, '');
@@ -1432,9 +1488,18 @@ function captureLead(grupo, nome, email, whatsapp, origem, checkout, afiliado, a
     patch.etapa = 'checkout';
     patch.statusCloser = 'Preencheu o formulário e foi ao checkout';
   }
-  try { _upsertByContact(patch, phone, email, nome || '', origem || ('Formulário ' + (grupo || 'site'))); }
+  var savedRow;
+  try { savedRow = _upsertByContact(patch, phone, email, nome || '', origem || ('Formulário ' + (grupo || 'site'))); }
   catch (e) { return { error: String(e) }; }
-  return { ok: true, grupo: grupo };
+  var consentRecorded = false;
+  if (grupo === 'curso' && foiCheckout && consentChoice) {
+    try {
+      var leadSheet = getSheet(), sidColumn = getHeaders(leadSheet).indexOf('sessionId');
+      var sid = sidColumn >= 0 && savedRow > 1 ? leadSheet.getRange(savedRow,sidColumn+1).getValue() : '';
+      consentRecorded = _recordWaConsent(consentChoice, consentSource, consentVersion, phone, sid);
+    } catch (err) { Logger.log('Falha no registro de consentimento de WhatsApp'); }
+  }
+  return { ok: true, grupo: grupo, consentRecorded: consentRecorded };
 }
 
 // ── ISCA DIGITAL (lead magnet) ────────────────────
@@ -1712,12 +1777,15 @@ function enviarWhatsAppRemarketing() {
       iOferta = idx('oferta'), iPlat = idx('plataformaOferta'), iEvento = idx('kiwifyEvento'), iCarrinho = idx('carrinhoKiwify'),
       iNome = idx('nome'), iW = [idx('waMsg1SentAt'), idx('waMsg2SentAt'), idx('waMsg3SentAt')];
 
+  var waConsentLatest = _waConsentLatest();
   var enviados = 0, entraram = 0;
   for (var r = 0; r < data.length; r++) {
     var row = data[r];
     var wpp = String(iWpp >= 0 ? row[iWpp] : '').replace(/\D/g, '');
     if (wpp.length < 10) continue;
     if (wpp.length <= 11) wpp = '55' + wpp;   // garante DDI do Brasil
+    var permission = waConsentLatest[_waConsentPhone(wpp)];
+    if (!permission || !permission.allowed) continue;
 
     var status  = String(iStatus >= 0 ? row[iStatus] : '').toLowerCase();
     var comprou = (iComprou >= 0 && _tv(row[iComprou])) || status === 'comprou';
