@@ -624,6 +624,7 @@
       <input id="leadNome" type="text" placeholder="Seu nome completo" autocomplete="name" required/>
       <input id="leadCel" type="tel" placeholder="Seu celular (WhatsApp)" autocomplete="tel" required/>
       <input id="leadEmail" type="email" placeholder="Seu melhor e-mail" autocomplete="email" required/>
+      <div id="waConsentBox" hidden></div>
       <div class="lead-err" id="leadErr"></div>
       <button type="submit" class="btn btn-gold" id="leadSubmit" style="width:100%;margin-top:4px">Continuar para o pagamento →</button>
     </form>
@@ -631,6 +632,7 @@
   </div>
 </div>
 
+<script src="/js/wa-consent.js?v=2027.2"></script>
 <script>
   // ── CAPTURA DE LEAD antes do checkout + Pixel (evento Lead) ──
   (function(){
@@ -640,6 +642,7 @@
     var AFILIADO_SLUG = 'cris';   // identificador único do afiliado
     var AFILIADO_NOME = 'Cris';   // nome exibido no painel
     var overlay = document.getElementById('leadOverlay');
+    if (window.NDLWaConsent) NDLWaConsent.mount('waConsentBox');
     var pending = CHECKOUT_FALLBACK;
     function openModal(url){
       pending = url || CHECKOUT_FALLBACK;
@@ -676,6 +679,7 @@
         + '&afiliado='     + encodeURIComponent(AFILIADO_SLUG)
         + '&afiliadoNome=' + encodeURIComponent(AFILIADO_NOME)
         + '&checkout=1';
+      var consent = window.NDLWaConsent ? NDLWaConsent.record('waConsentBox','afiliados-cris',cel) : Promise.resolve(false);
       // Monta o checkout JÁ COM os dados preenchidos (só falta a forma de pagamento)
       var prefill = pending;
       try{
@@ -692,7 +696,7 @@
       }
       var went=false;
       function go(){ if(went) return; went=true; window.location.href = prefill; }
-      try{ fetch(url, {redirect:'follow'}).then(go).catch(go); }catch(_){ go(); }
+      try{ Promise.allSettled([fetch(url, {redirect:'follow'}), consent]).then(go).catch(go); }catch(_){ go(); }
       setTimeout(go, 2500); // garante o redirecionamento mesmo se a rede travar
     });
   })();

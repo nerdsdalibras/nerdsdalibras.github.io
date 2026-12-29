@@ -69,6 +69,8 @@ function iniciarSeqWhats(sessionId, e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   const lead = (cachedLeads || []).find(l => l.sessionId === sessionId);
   if (!lead || !lead.whatsapp) return;
+  if (_checkoutStatus(lead).key === 'comprou') return;
+  if (!window.confirm('Você conferiu a autorização deste número para receber ofertas pelo WhatsApp e verificou que ainda não comprou?')) return;
   const now = new Date().toISOString();
   _abrirWa(waLink(lead.whatsapp, _waMsgRemarketing(lead, 1)));
   patchLead(sessionId, { waSeqStart: now, waMsg1SentAt: now });
@@ -80,6 +82,8 @@ function enviarSeqWhats(sessionId, num, e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   const lead = (cachedLeads || []).find(l => l.sessionId === sessionId);
   if (!lead || !lead.whatsapp) return;
+  if (_checkoutStatus(lead).key === 'comprou') return;
+  if (!window.confirm('Você conferiu a autorização deste número para receber ofertas pelo WhatsApp e verificou que ainda não comprou?')) return;
   _abrirWa(waLink(lead.whatsapp, _waMsgRemarketing(lead, num)));
   patchLead(sessionId, { [`waMsg${num}SentAt`]: new Date().toISOString() });
   showToast(`Msg ${num} aberta no WhatsApp 📲`);
@@ -114,6 +118,7 @@ async function renderCheckout() {
   ];
   const filterBar = `
     <div class="ck-filter">
+      <span class="ck-warn" title="O consentimento fica vinculado ao telefone completo, ao lead e à origem, em planilha privada separada da base CRM.">WhatsApp: confira a planilha privada Consentimentos WhatsApp antes de contatar. Não envie sem autorização.</span>
       ${filtros.map(f => `
         <button class="filter-btn ${checkoutFiltro === f.key ? 'active' : ''}" onclick="setCheckoutFiltro('${f.key}')">
           ${f.label} <span class="filter-count">${f.n}</span>
