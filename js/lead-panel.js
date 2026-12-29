@@ -15,7 +15,7 @@ function openLead(sessionId) {
     <div style="display:flex;align-items:center;gap:8px">
       <div class="lead-avatar" style="background:${avatarColor};width:32px;height:32px;font-size:.75rem;flex-shrink:0">${initials}</div>
       <div>
-        <div class="panel-lead-name">${lead.nome || 'Lead sem nome'}</div>
+        <div class="panel-lead-name">${crmEscape(lead.nome || 'Lead sem nome')}</div>
         <div class="panel-lead-sub">${DecisionEngine.STATUS_LABELS[statusKey] || statusKey}</div>
       </div>
     </div>`;

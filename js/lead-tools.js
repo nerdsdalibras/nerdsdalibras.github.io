@@ -35,7 +35,7 @@ function closeNormalizeModal() {
   document.getElementById('normalize-modal').style.display = 'none';
 }
 function runNormalize() {
-  const leads = Storage.getAll();
+  const leads = crmFilterLeads(Storage.getAll());
   let phoneFixed = 0, instaFixed = 0, phoneInvalid = 0, instaInvalid = 0;
   leads.forEach(lead => {
     let changed = false;
@@ -306,7 +306,8 @@ async function abrirHistoricoCampanhas() {
   document.body.appendChild(ov);
   try {
     const res  = await fetch(CONFIG.SHEETS_URL + '?action=getCampanhas', { redirect: 'follow' });
-    const rows = await res.json();
+    const result = await res.json();
+    const rows = (Array.isArray(result)?result:[]).filter(c=>crmInYear(c.data));
     const body = document.getElementById('hist-body');
     if (!body) return;
     if (!Array.isArray(rows) || !rows.length) {

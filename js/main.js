@@ -135,7 +135,7 @@ function gerarMensagem(l) {
 function waLink(phoneRaw, msg) {
   const phone = String(phoneRaw || '').replace(/\D/g, '');
   if (!phone) return null;
-  let url = `https://web.whatsapp.com/send?phone=55${phone}`;
+  let url = `https://web.whatsapp.com/send?phone=${phone.startsWith('55') && (phone.length === 12 || phone.length === 13) ? phone : '55' + phone}`;
   if (msg) url += `&text=${encodeURIComponent(msg)}`;
   return url;
 }
@@ -284,7 +284,7 @@ function salvarAgenda() {
 }
 
 function exportCSV() {
-  const leads  = cachedLeads || Storage.getAll();
+  const leads  = cachedLeads || crmFilterLeads(Storage.getAll());
   const header = ['Nome','WhatsApp','Instagram','Gênero','Nível','Pontuação','Oferta','Classificação','Status','Viu Checkout','Comprou','Grupo','Tags','Data'];
   const rows   = leads.map(l => [
     l.nome || '', l.whatsapp || '', l.instagram || '', l.genero || '',
@@ -300,7 +300,7 @@ function exportCSV() {
   const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
   const url  = URL.createObjectURL(blob);
   const a    = document.createElement('a');
-  a.href = url; a.download = `leads_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.href = url; a.download = `leads_${crmYear}_${new Date().toISOString().slice(0, 10)}.csv`;
   a.click(); URL.revokeObjectURL(url);
 }
 
@@ -320,6 +320,7 @@ document.addEventListener('keydown', e => {
    INIT
 ═══════════════════════════════════════════ */
 window.addEventListener('DOMContentLoaded', () => {
+  crmInitPeriod();
   const savedTheme = localStorage.getItem('ndl_theme');
   if (savedTheme === 'light') {
     isDarkTheme = false;

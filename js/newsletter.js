@@ -7,9 +7,7 @@ let _nlSeg = 'curso';
 let _nlAgendar = false;
 
 function _nlSegCounts(leads) {
-  const c = { curso: 0, mentoria: 0, ebook: 0, todos: leads.length };
-  leads.forEach(l => { const g = grupoProduto(l); if (c[g] != null) c[g]++; });
-  return c;
+  return Object.fromEntries(['curso','mentoria','ebook','todos'].map(k=>[k,crmScopedRecipients(leads,k).length]));
 }
 
 async function renderNewsletter() {
@@ -124,7 +122,7 @@ function _nlPreview() {
     <div style="line-height:1.55">${_nlBodyTpl(c).replace(/\{nome\}/gi, nome).replace(/\n/g, '<br>')}</div>`;
 }
 
-function agendarEmail() {
+async function agendarEmail() {
   const assunto = (document.getElementById('nl-assunto')?.value || '').trim();
   const corpo   = (document.getElementById('nl-corpo')?.value || '').trim();
   if (!assunto) { showToast('Escreva o assunto'); return; }
@@ -135,20 +133,28 @@ function agendarEmail() {
     if (!v) { showToast('Escolha a data do agendamento'); return; }
     quando = new Date(v).toISOString();
   }
-  const cnt = _nlSegCounts(cachedLeads || [])[_nlSeg] || 0;
+  const eligible = crmScopedRecipients(cachedLeads || [],_nlSeg);
+  const cnt = eligible.length;
+  if (!cnt) { showToast('Nenhum destinatário com e-mail neste exercício.'); return; }
+  const ano = crmYear;
+  if (_nlAgendar && !crmInYear(quando,ano)) { showToast('Selecione uma data no exercício ativo.'); return; }
+  if (_nlAgendar && new Date(quando).getTime() <= Date.now()) { showToast('Escolha uma data futura.'); return; }
+  if (_nlAgendar) {
+    // A versão antiga do backend enviava para todo o segmento, sem recorte anual.
+    let compatible=false;
+    try{const res=await fetch(CONFIG.SHEETS_URL+'?action=getCrmCapabilities',{redirect:'follow'});compatible=(await res.json()).newsletterScoped===true;}catch(_){}
+    if(!compatible){showToast('Agendamento por exercício precisa da atualização do Apps Script. Nenhuma mensagem foi enviada.');return;}
+  }
+  if(ano!==crmYear) return;
   const quando_txt = _nlAgendar ? `agendar para ${new Date(quando).toLocaleString('pt-BR')}` : 'enviar AGORA';
-  if (!confirm(`Confirmar: ${quando_txt} para o grupo "${_nlSeg}" (~${cnt} leads)?`)) return;
+  if (!confirm(`Confirmar: ${quando_txt} para ${cnt} destinatários do grupo "${_nlSeg}" — ${crmYearLabel()}?`)) return;
+  const payload = _nlAgendar ? {action:'scheduleCampaignScoped',ano,segmento:_nlSeg,assunto,corpo,quando} : {action:'broadcast',sessionIds:eligible.map(l=>l.sessionId),subject:assunto,body:corpo,label:'Newsletter · '+_nlSeg+' · '+ano,total:cnt};
+  try{
+    await fetch(CONFIG.SHEETS_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
+    showToast('Solicitação enviada. Confira o processamento no histórico; não reenvie sem verificar.');
+    setTimeout(_nlCarregarLista,1500);
+  }catch(_){showToast('Envio não confirmado. Confira o histórico antes de tentar novamente.');}
 
-  fetch(CONFIG.SHEETS_URL, {
-    method: 'POST', mode: 'no-cors',
-    headers: { 'Content-Type': 'text/plain' },
-    body: JSON.stringify({ action: 'scheduleCampaign', segmento: _nlSeg, assunto, corpo, quando }),
-  }).catch(() => {});
-
-  showToast(_nlAgendar ? 'E-mail agendado ✓ 🗓️' : 'Enviando agora… 📤');
-  document.getElementById('nl-assunto').value = '';
-  document.getElementById('nl-corpo').value = '';
-  setTimeout(_nlCarregarLista, 1500);
 }
 
 async function _nlCarregarLista() {
@@ -159,8 +165,8 @@ async function _nlCarregarLista() {
   let agend = [], camps = [];
   try { agend = await (await fetch(CONFIG.SHEETS_URL + '?action=getAgendamentos', { redirect: 'follow' })).json(); } catch (_) {}
   try { camps = await (await fetch(CONFIG.SHEETS_URL + '?action=getCampanhas', { redirect: 'follow' })).json(); } catch (_) {}
-  agend = Array.isArray(agend) ? agend : [];
-  camps = Array.isArray(camps) ? camps : [];
+  agend = (Array.isArray(agend) ? agend : []).filter(a=>crmInYear(a.quando||a.criadaEm));
+  camps = (Array.isArray(camps) ? camps : []).filter(c=>crmInYear(c.data));
 
   const pend = agend.filter(a => a.status === 'pendente');
   let html = '';

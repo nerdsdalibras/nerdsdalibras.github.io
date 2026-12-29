@@ -8,10 +8,11 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/fotos/favicon-nerds-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/fotos/favicon-nerds-180.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CRM · Nerds da Libras</title>
+  <title>CRM 2027 · Escola da Libras</title>
+  <meta name="robots" content="noindex,nofollow"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="dashboard.css"/>
+  <link rel="stylesheet" href="dashboard.css?v=2027.1"/>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -35,9 +36,9 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
 <!-- ── SENHA ── -->
 <div id="password-screen">
   <div class="pwd-card">
-    <div class="pwd-icon">🤟</div>
+    <img src="fotos/logo-escola-libras-icone.png" alt="Escola da Libras" class="pwd-logo"/>
     <h1 class="pwd-title">Nerds da Libras</h1>
-    <p class="pwd-sub">Painel de Leads · Acesso restrito</p>
+    <p class="pwd-sub">Central comercial 2027 · Acesso restrito</p>
     <input id="pwd-input" class="pwd-input" type="password" placeholder="Senha"
       onkeydown="if(event.key==='Enter')checkPassword()"/>
     <button class="pwd-btn" onclick="checkPassword()">Entrar</button>
@@ -51,17 +52,17 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="sidebar-logo">
-      <span class="logo-icon">🤟</span>
+      <img src="fotos/logo-escola-libras-icone.png" class="crm-logo" alt="Escola da Libras"/>
       <div>
         <div class="logo-name">Nerds da Libras</div>
-        <div class="logo-sub">CRM · Lorena</div>
+        <div class="logo-sub">Escola da Libras · CRM</div>
       </div>
     </div>
 
     <nav class="sidebar-nav">
       <button class="nav-item active" onclick="setPage('dashboard')" data-page="dashboard">
         <span class="nav-icon">▨</span>
-        <span class="nav-label">Dashboard</span>
+        <span class="nav-label">Visão geral</span>
       </button>
       <button class="nav-item" onclick="setPage('leads')" data-page="leads">
         <span class="nav-icon">◈</span>
@@ -78,7 +79,7 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
       </button>
       <button class="nav-item" onclick="setPage('analytics')" data-page="analytics">
         <span class="nav-icon">◎</span>
-        <span class="nav-label">Analytics</span>
+        <span class="nav-label">Indicadores</span>
       </button>
       <button class="nav-item" onclick="setPage('checkout')" data-page="checkout">
         <span class="nav-icon">🛒</span>
@@ -108,6 +109,11 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
       </button>
     </nav>
 
+    <div class="crm-period-wrap">
+      <label for="crm-year">EXERCÍCIO COMERCIAL</label>
+      <select id="crm-year" onchange="crmChangeYear(this.value)" aria-label="Exercício comercial"><option value="2027">2027</option><option value="2026">Histórico até 2026</option></select>
+      <small>Seu histórico permanece salvo.</small>
+    </div>
     <div class="sidebar-footer">
       <button class="logout-btn" onclick="logout()">→ Sair</button>
     </div>
@@ -144,12 +150,14 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
       <!-- LEADS -->
       <div id="page-dashboard" class="page active">
         <div class="page-header">
-          <h2 class="page-title">Painel Executivo</h2>
+          <h2 class="page-title">Visão geral</h2>
+          <span class="crm-workspace-label">Central de vendas</span>
         </div>
         <div id="exec-content"></div>
       </div>
 
       <div id="page-leads" class="page">
+        <div class="page-header"><h2 class="page-title">Leads e atendimento</h2><button class="crm-primary" onclick="crmNewLead()">＋ Novo lead</button></div>
         <div class="ai-box" id="ai-box" style="display:none"></div>
         <div class="stats-grid" id="stats"></div>
         <div class="filters-wrap">
@@ -296,29 +304,31 @@ src="https://www.facebook.com/tr?id=2091933185003703&ev=PageView&noscript=1"
 </div>
 
 <script src="config.js"></script>
-<script src="storage.js"></script>
+<script src="storage.js?v=2027.1"></script>
 <script src="decisionEngine.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
 
 <!-- ── DASHBOARD (módulos carregados em ordem; funções globais p/ handlers inline) ── -->
-<script src="js/state.js"></script>
+<script src="js/state.js?v=2027.1"></script>
+<script src="js/crm-period.js?v=2027.1"></script>
+<script src="js/crm-manual.js?v=2027.1"></script>
 <script src="js/templates.js"></script>
-<script src="js/lead-tools.js"></script>
+<script src="js/lead-tools.js?v=2027.1"></script>
 <script src="js/ui-helpers.js"></script>
-<script src="js/data.js"></script>
-<script src="js/leads-page.js"></script>
-<script src="js/lead-panel.js"></script>
-<script src="js/pipeline.js"></script>
+<script src="js/data.js?v=2027.1"></script>
+<script src="js/leads-page.js?v=2027.1"></script>
+<script src="js/lead-panel.js?v=2027.1"></script>
+<script src="js/pipeline.js?v=2027.1"></script>
 <script src="js/analytics.js"></script>
 <script src="js/checkout.js"></script>
 <script src="js/afiliados.js"></script>
 <script src="js/cloud-config.js"></script>
-<script src="js/products.js"></script>
-<script src="js/campaigns.js"></script>
-<script src="js/executive.js"></script>
-<script src="js/customers.js"></script>
-<script src="js/newsletter.js"></script>
-<script src="js/iscas.js"></script>
-<script src="js/main.js"></script>
+<script src="js/products.js?v=2027.1"></script>
+<script src="js/campaigns.js?v=2027.1"></script>
+<script src="js/executive.js?v=2027.1"></script>
+<script src="js/customers.js?v=2027.1"></script>
+<script src="js/newsletter.js?v=2027.1"></script>
+<script src="js/iscas.js?v=2027.1"></script>
+<script src="js/main.js?v=2027.1"></script>
 </body>
 </html>

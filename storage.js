@@ -12,7 +12,7 @@ const Storage = (() => {
     if (idx >= 0) {
       leads[idx] = { ...leads[idx], ...lead, updatedAt: ts };
     } else {
-      leads.push({ ...lead, createdAt: ts, updatedAt: ts });
+      leads.push({ ...lead, createdAt: lead.createdAt || ts, updatedAt: ts });
     }
     localStorage.setItem(KEY, JSON.stringify(leads));
     _syncCloud(idx >= 0 ? leads[idx] : leads[leads.length - 1]);

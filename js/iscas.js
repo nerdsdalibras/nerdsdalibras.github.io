@@ -59,9 +59,9 @@ async function renderIscas() {
         <button onclick="excluirIsca('${m.id}')" style="background:none;border:1px solid var(--bdr);color:var(--red);border-radius:7px;padding:4px 9px;cursor:pointer;font-size:.72rem">✕</button>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        ${chip('👥', insc, 'inscreveram', 'var(--blue)')}
-        ${chip('👀', ab, 'abriram', 'var(--g)')}
-        ${chip('🖱', cl, 'clicaram/baixaram', 'var(--purple)')}
+        ${chip('👥', insc, 'inscrições históricas', 'var(--blue)')}
+        ${chip('👀', ab, 'aberturas históricas', 'var(--g)')}
+        ${chip('🖱', cl, 'cliques históricos', 'var(--purple)')}
       </div>
       <button onclick="verCampanhaLeads('isca_${m.id}', ${JSON.stringify(esc(m.nome || m.titulo || ''))})" style="margin-top:9px;background:var(--s3);border:1px solid var(--bdr);color:var(--text);border-radius:7px;padding:6px 11px;cursor:pointer;font-size:.75rem">👁 Ver quem abriu / clicou</button>
       <div style="margin-top:10px;background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:8px;font-size:.75rem;word-break:break-all;color:var(--blue)">${esc(url)}</div>
@@ -69,7 +69,7 @@ async function renderIscas() {
     </div>`;
   }).join('') : '<div style="color:var(--td);padding:16px;text-align:center;background:var(--s1);border:1px solid var(--bdr);border-radius:12px">Nenhuma isca criada ainda. Crie a primeira acima. 👆</div>';
 
-  el.innerHTML = form + `<div style="font-weight:800;margin:6px 0 10px">📎 Minhas iscas</div>` + lista + `
+  el.innerHTML = form + `<div style="font-weight:800;margin:6px 0 10px">📎 Minhas iscas (links preservados · métricas acumuladas)</div>` + lista + `
     <div style="font-size:.74rem;color:var(--td);margin-top:14px;line-height:1.6;background:var(--s1);border:1px solid var(--bdr);border-radius:10px;padding:12px">
       ℹ️ <strong>Como funciona:</strong> divulgue o <strong>link do formulário</strong> (nos stories, bio, anúncio). Quem preencher recebe o material <strong>no e-mail na hora</strong> e entra no CRM como lead (origem "Isca"). Tudo automático. 🚀
     </div>`;
