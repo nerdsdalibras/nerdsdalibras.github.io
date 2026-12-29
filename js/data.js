@@ -37,21 +37,23 @@ function startAutoRefresh() {
 /* ═══════════════════════════════════════════
    FETCH LEADS
 ═══════════════════════════════════════════ */
+let crmLeadConnection = 'pending';
 async function fetchLeads() {
   try {
     const url = CONFIG.SHEETS_URL + '?action=getLeads';
     const res = await fetch(url, { redirect: 'follow' });
     const data = await res.json();
-    if (Array.isArray(data)) return data;
-    return Storage.getAll();
+    if (Array.isArray(data)) { crmLeadConnection = 'ok'; return data; }
+    crmLeadConnection = 'offline'; return Storage.getAll();
   } catch {
-    return Storage.getAll();
+    crmLeadConnection = 'offline'; return Storage.getAll();
   }
 }
 async function getLeads(force = false) {
   const now = Date.now();
   if (!force && cachedLeads && (now - lastFetch) < 30000) return cachedLeads;
-  cachedLeads = await fetchLeads();
+  const full = await fetchLeads();
+  cachedLeads = crmFilterLeads(full);
   lastFetch   = now;
   return cachedLeads;
 }

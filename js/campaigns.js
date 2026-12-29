@@ -6,13 +6,13 @@
 ═══════════════════════════════════════════ */
 
 function getCampMkt() {
-  const a = (typeof cfgGet === 'function') ? cfgGet('camp_mkt', null) : null;
+  const a = (typeof cfgGet === 'function') ? cfgGet(crmCampaignKey(), null) : null;
   if (Array.isArray(a)) return a;
   return [];
 }
 function saveCampMkt(a) {
-  if (typeof cfgSet === 'function') cfgSet('camp_mkt', a);
-  else try { localStorage.setItem('ndl_camp_mkt', JSON.stringify(a)); } catch (_) {}
+  if (typeof cfgSet === 'function') cfgSet(crmCampaignKey(), a);
+  else try { localStorage.setItem('ndl_' + crmCampaignKey(), JSON.stringify(a)); } catch (_) {}
 }
 
 // Métricas de uma campanha a partir dos leads (casadas por utm_campaign)
@@ -60,7 +60,7 @@ function renderCampaigns() {
       <div style="font-weight:800;margin-bottom:12px">➕ Nova campanha</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
         <label style="flex:2;min-width:180px;font-size:.72rem;color:var(--ts)">Nome (= utm_campaign)
-          <input id="camp-nome" list="camp-nomes" placeholder="interprete_ebook_julho26"
+          <input id="camp-nome" list="camp-nomes" placeholder="curso_libras_janeiro27"
             style="width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--text)"></label>
         <label style="flex:1;min-width:120px;font-size:.72rem;color:var(--ts)">Canal
           <select id="camp-canal" style="width:100%;padding:9px 10px;border-radius:8px;border:1px solid var(--bdr);background:var(--bg);color:var(--text)">${canalOpts}</select></label>
@@ -81,7 +81,7 @@ function renderCampaigns() {
     const roasCor = m.roas >= 1 ? 'var(--g)' : (m.roas > 0 ? 'var(--orange)' : 'var(--td)');
     return `
       <tr style="border-bottom:1px solid var(--bdr)">
-        <td style="padding:10px 8px"><div style="font-weight:700">${(c.nome || '—')}</div><div style="font-size:.7rem;color:var(--td)">${c.canal || ''}</div></td>
+        <td style="padding:10px 8px"><div style="font-weight:700">${crmEscape(c.nome || '—')}</div><div style="font-size:.7rem;color:var(--td)">${crmEscape(c.canal || '')}</div></td>
         <td style="padding:10px 8px;text-align:right">${brl(m.inv)}</td>
         <td style="padding:10px 8px;text-align:right">${m.leads}</td>
         <td style="padding:10px 8px;text-align:right">${m.vendas}</td>

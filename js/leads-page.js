@@ -2,6 +2,7 @@
    MAIN RENDER
 ═══════════════════════════════════════════ */
 async function renderDashboard(force = false) {
+  if (force && typeof _vendasCache !== 'undefined') _vendasCache = null;
   setLoading(true);
   const leads = await getLeads(force);
   setLoading(false);
@@ -15,6 +16,8 @@ async function renderDashboard(force = false) {
   else if (currentPage === 'checkout') renderCheckout();
   else if (currentPage === 'products') renderProducts();
   else if (currentPage === 'campaigns') renderCampaigns();
+  else if (currentPage === 'customers') renderCustomers();
+  else if (currentPage === 'afiliados') renderAfiliados();
 }
 
 /* ═══════════════════════════════════════════
@@ -60,7 +63,7 @@ function renderAISuggestions(leads) {
   if (today.length && !suggestions.length) {
     suggestions.push({ dot: 'green',
       text: `${today.length} novo${today.length > 1 ? 's leads chegaram' : ' lead chegou'} hoje`,
-      sub: 'Primeiro contato nas primeiras horas aumenta conversão em 400%' });
+      sub: 'Priorize o primeiro contato enquanto o interesse está recente' });
   }
 
   if (!suggestions.length) { box.style.display = 'none'; return; }
@@ -300,8 +303,8 @@ function renderLeadCard(l, idx) {
           </div>
           <div class="lead-avatar" style="background:${avatarColor}">${initials}</div>
           <div class="lead-name-wrap">
-            <div class="lead-name">${l.nome || 'Lead sem nome'}</div>
-            <div class="lead-sub">${l.whatsapp || '—'}${l.instagram ? ' · @' + l.instagram : ''}</div>
+            <div class="lead-name">${crmEscape(l.nome || 'Lead sem nome')}</div>
+            <div class="lead-sub">${crmEscape(l.whatsapp || '—')}${l.instagram ? ' · @' + crmEscape(l.instagram) : ''}</div>
           </div>
         </div>
         <div class="lead-right">
@@ -319,7 +322,7 @@ function renderLeadCard(l, idx) {
           </div>
           <strong>${pontuacao}</strong>
         </div>` : ''}
-        ${l.nivelIdentificado ? `<div class="info-chip"><strong>${l.nivelIdentificado}</strong></div>` : ''}
+        ${l.nivelIdentificado ? `<div class="info-chip"><strong>${crmEscape(l.nivelIdentificado)}</strong></div>` : ''}
         ${l.oferta ? `<div class="info-chip">${l.oferta === 'curso' ? '📚 Curso' : '🎯 Mentoria'}</div>` : ''}
         ${statusKey === 'comprou'  ? `<div class="info-chip green">✅ Compra confirmada</div>` : ''}
         ${statusKey === 'reembolso'  ? `<div class="info-chip" style="color:#fff;background:#6B7280;border-color:#6B7280">↩️ Reembolsado</div>` : ''}
@@ -334,7 +337,7 @@ function renderLeadCard(l, idx) {
         ${l.clicouGrupo            ? `<div class="info-chip blue">💬 Grupo</div>` : ''}
         ${l.contatadoEm            ? `<div class="info-chip green">✓ Mensagem enviada</div>` : ''}
         ${hasAlert                 ? `<div class="ai-alert">⚡ Abordar agora</div>` : ''}
-        ${tags.map(t => `<span class="tag-chip" style="background:${tagColor(t)}">${t}</span>`).join('')}
+        ${tags.map(t => `<span class="tag-chip" style="background:${tagColor(t)}">${crmEscape(t)}</span>`).join('')}
       </div>
 
       <div class="lead-row3">

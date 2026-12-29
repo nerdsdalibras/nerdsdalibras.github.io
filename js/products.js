@@ -50,14 +50,16 @@ function _metricasProduto(grupo, leads) {
 
 // Busca o livro de vendas (receita real). Guarda em cache simples.
 let _vendasCache = null;
+let crmSalesConnection = 'pending';
 async function _getVendas() {
-  if (_vendasCache) return _vendasCache;
+  if (_vendasCache) return crmFilterSales(_vendasCache);
   try {
     const r = await fetch(CONFIG.SHEETS_URL + '?action=getVendas', { redirect: 'follow' });
     const v = await r.json();
-    _vendasCache = Array.isArray(v) ? v : [];
-  } catch (_) { _vendasCache = []; }
-  return _vendasCache;
+    crmSalesConnection = Array.isArray(v) ? 'ok' : 'offline';
+    _vendasCache = Array.isArray(v) ? v : null;
+  } catch (_) { crmSalesConnection = 'offline'; _vendasCache = null; }
+  return crmFilterSales(_vendasCache);
 }
 
 async function renderProducts() {
@@ -82,13 +84,13 @@ async function renderProducts() {
     const preco  = Number(p.precoAtual) || 0;
     const custo  = Number(p.custo) || 0;
     // Usa a receita/vendas reais quando existirem no livro; senão estima
-    const temReal = vendasReal[p.grupo] != null;
-    const nVendas = temReal ? vendasReal[p.grupo] : m.vendas;
-    const receita = temReal ? receitaReal[p.grupo] : (m.vendas * preco);
+    const temReal = true;
+    const nVendas = vendasReal[p.grupo] || 0;
+    const receita = receitaReal[p.grupo] || 0;
     const margemU = preco - custo;
     const margem  = temReal ? (receita - nVendas * custo) : (nVendas * margemU);
     const margemPct = receita > 0 ? Math.round(margem / receita * 100) : (preco > 0 ? Math.round(margemU / preco * 100) : 0);
-    const ticket  = nVendas > 0 ? receita / nVendas : preco;
+    const ticket  = nVendas > 0 ? receita / nVendas : 0;
     totReceita += receita; totMargem += margem; totVendas += nVendas;
 
     const inp = (f, val) => `<input type="number" step="0.01" min="0" data-i="${i}" data-f="${f}" value="${val}"

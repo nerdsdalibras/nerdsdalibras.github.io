@@ -32,7 +32,7 @@ async function _agruparClientes() {
 
   const map = {};
   vendas.forEach(v => {
-    const key = v.sessionId || String(v.email || '').toLowerCase() || String(v.telefone || '');
+    const key = crmClientKey(v);
     if (!key) return;
     if (!map[key]) {
       const lead = achaLead(v.email, v.telefone, v.sessionId);
@@ -45,7 +45,7 @@ async function _agruparClientes() {
   });
 
   // Compradores antigos (status=comprou) que não estão no livro de vendas
-  leads.filter(_comprou).forEach(l => {
+  (crmYear === 2026 ? leads.filter(_comprou) : []).forEach(l => {
     const key = l.sessionId || String(l.email || '').toLowerCase() || String(l.whatsapp || '');
     if (!key || map[key]) return;
     const g = grupoProduto(l);
