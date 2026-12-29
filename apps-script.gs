@@ -150,6 +150,15 @@ function doPost(e) {
     if (data && data.action === 'scheduleCampaign' && data.assunto) {
       return respond(scheduleCampaign(data));
     }
+    // Envio/agendamento de um exercício específico. O endpoint distinto evita que
+    // um frontend novo em uma implantação antiga dispare para toda a base.
+    if (data && data.action === 'scheduleCampaignScoped') {
+      var yr = Number(data.ano);
+      var segment = String(data.segmento || '');
+      if (!Number.isInteger(yr) || yr < 2026 || yr > 2100 || !/^(curso|mentoria|ebook|todos)$/.test(segment) || !String(data.assunto || '').trim() || !String(data.corpo || '').trim()) return respond({ok:false,error:'Escopo inválido'});
+      return respond(scheduleCampaign({segmento:'ano:' + yr + ':' + segment, assunto:data.assunto, corpo:data.corpo, quando:data.quando}));
+    }
+
     // Excluir um agendamento pendente
     if (data && data.action === 'deleteAgendamento' && data.id) {
       return respond({ ok: _deleteAgendamento(data.id) });
@@ -200,6 +209,7 @@ function _logWebhook(source, raw) {
 // ── ENTRADA GET (dashboard busca leads) ──────────
 function doGet(e) {
   const action = (e.parameter && e.parameter.action) || '';
+  if (action === 'getCrmCapabilities') return respond({newsletterScoped:true, version:'2027.1'});
   if (action === 'getLeads') {
     return respond(getAllLeads());
   }
@@ -558,6 +568,11 @@ function _grupoProduto(o) {
 
 // Envia um e-mail para um SEGMENTO (curso | mentoria | ebook | todos). Retorna quantos foram.
 function _enviarSegmento(segmento, subject, body) {
+  var scopeMatch = String(segmento || '').match(/^ano:(\d{4}):(curso|mentoria|ebook|todos)$/);
+  var ano = scopeMatch ? Number(scopeMatch[1]) : null;
+  if (scopeMatch) segmento = scopeMatch[2];
+  else if (String(segmento || '').indexOf('ano:') === 0) return 0;
+
   var sheet   = getSheet();
   var lastRow = sheet.getLastRow();
   if (lastRow < 2) return 0;
@@ -566,6 +581,8 @@ function _enviarSegmento(segmento, subject, body) {
   var nomeCol  = headers.indexOf('Nome')  >= 0 ? headers.indexOf('Nome')  : headers.indexOf('nome');
   var sidCol   = headers.indexOf('sessionId');
   if (emailCol < 0) return 0;
+  var iData = headers.indexOf('Data') >= 0 ? headers.indexOf('Data') : headers.indexOf('createdAt');
+  if (ano !== null && iData < 0) return 0;
   var iPlat = headers.indexOf('plataformaOferta');
   var iOf   = headers.indexOf('oferta');
   var iRes  = headers.indexOf('Resultado') >= 0 ? headers.indexOf('Resultado') : headers.indexOf('resultado');
@@ -579,6 +596,12 @@ function _enviarSegmento(segmento, subject, body) {
   var sent = 0, alvo = 0, vistos = {};
 
   for (var r = 0; r < data.length; r++) {
+    if (ano !== null) {
+      var created = data[r][iData] ? new Date(data[r][iData]) : null;
+      if (!created || isNaN(created.getTime())) continue;
+      var yr = Number(Utilities.formatDate(created, 'America/Sao_Paulo', 'yyyy'));
+      if (ano === 2026 ? yr > 2026 : yr !== ano) continue;
+    }
     var email = String(data[r][emailCol] || '').trim().toLowerCase();
     if (!email || email.indexOf('@') < 0 || vistos[email]) continue;   // dedup por e-mail
     var grp = _grupoProduto({
