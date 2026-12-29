@@ -118,7 +118,7 @@ async function renderCheckout() {
   ];
   const filterBar = `
     <div class="ck-filter">
-      <span class="ck-warn" title="O consentimento fica vinculado ao telefone completo, ao lead e à origem, em aba privada da base CRM.">WhatsApp: confira a aba privada Consentimentos WhatsApp antes de contatar. Não envie sem autorização.</span>
+      <span class="ck-warn" title="O consentimento fica vinculado ao telefone completo, ao lead e à origem, em planilha privada separada da base CRM.">WhatsApp: confira a planilha privada Consentimentos WhatsApp antes de contatar. Não envie sem autorização.</span>
       ${filtros.map(f => `
         <button class="filter-btn ${checkoutFiltro === f.key ? 'active' : ''}" onclick="setCheckoutFiltro('${f.key}')">
           ${f.label} <span class="filter-count">${f.n}</span>

@@ -4,21 +4,21 @@
   'use strict';
   var version = 'escola-wa-2027-01';
   var copy = 'Quero receber pelo WhatsApp da Escola da Libras (Nerds da Libras) ajuda com minha inscrição, informações e ofertas do curso. Posso cancelar a qualquer momento.';
-  var capabilities = Object.create(null);
-  function supported(endpoint) {
-    if (!endpoint) return Promise.resolve(false);
-    if (!capabilities[endpoint]) capabilities[endpoint] = fetch(endpoint + '?action=getCrmCapabilities', {redirect:'follow',cache:'no-store'})
+  var endpoint = 'https://script.google.com/macros/s/AKfycbwqhWSh4zCh0SjWzoypQTMRK4OD8UzSrazCdQpsBZ9bt2y-IrLA5-G4qQ27eJCIhs38/exec';
+  var capabilities = null;
+  function supported() {
+    if (!capabilities) capabilities = fetch(endpoint + '?action=capabilities', {redirect:'follow',cache:'no-store',credentials:'omit'})
       .then(function(r){return r.ok ? r.json() : {};})
-      .then(function(d){return d.whatsappConsentVersion === version;})
+      .then(function(d){return d.ok === true && d.whatsappConsentVersion === version;})
       .catch(function(){return false;});
-    return capabilities[endpoint];
+    return capabilities;
   }
-  function mount(id, endpoint) {
+  function mount(id) {
     var target = document.getElementById(id);
     if (!target || target.dataset.mounted) return Promise.resolve(false);
     target.dataset.mounted = '1';
     target.hidden = true;
-    return supported(endpoint).then(function(ok){
+    return supported().then(function(ok){
       if(!ok) return false;
       var label = document.createElement('label');
       label.style.cssText = 'display:flex;align-items:flex-start;gap:9px;font-size:.83rem;line-height:1.45;text-align:left;cursor:pointer;';
@@ -39,14 +39,16 @@
       return true;
     });
   }
-  function fields(id, source) {
+  function record(id, source, phone, session) {
     var target = document.getElementById(id);
     var input = target && !target.hidden && target.querySelector('[data-wa-consent]');
-    return input ? {waConsentChoice:input.checked?'yes':'no',waConsentVersion:version,waConsentSource:source} : {};
+    if (!input || !phone) return Promise.resolve(false);
+    var params = new URLSearchParams({action:'recordConsent',phone:phone,choice:input.checked?'yes':'no',source:source,version:version,session:session||''});
+    try {
+      return fetch(endpoint, {method:'POST',body:params,redirect:'follow',keepalive:true,credentials:'omit'})
+        .then(function(res){return res.ok ? res.json() : {};})
+        .then(function(res){return res.ok===true;}).catch(function(){return false;});
+    } catch (_) { return Promise.resolve(false); }
   }
-  function query(id, source) {
-    var obj=fields(id,source);
-    return Object.keys(obj).map(function(k){return '&'+encodeURIComponent(k)+'='+encodeURIComponent(obj[k]);}).join('');
-  }
-  window.NDLWaConsent={mount:mount,fields:fields,query:query,supported:supported};
+  window.NDLWaConsent={mount:mount,record:record,supported:supported};
 })();
