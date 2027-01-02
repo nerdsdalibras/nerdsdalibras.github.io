@@ -9,43 +9,15 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/fotos/favicon-nerds-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/fotos/favicon-nerds-180.png" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Escola da Libras — Aprenda Libras do zero à fluência | Prof. Lorena</title>
-  <meta name="description" content="A Escola da Libras é a formação completa em Língua Brasileira de Sinais: do absoluto zero à fluência, com o método exclusivo i+1 da Prof. Lorena. 100% online, certificado e comunidade."/>
-  <meta name="theme-color" content="#070919"/>
+  <title>Escola da Libras | Aprenda Libras do zero com a Prof. Lorena</title>
+  <meta name="description" content="Aprenda Libras do zero e converse com uma pessoa surda na língua dela. Com o método i+1 da Prof. Lorena, você evolui passo a passo, do básico ao avançado."/>
+  <meta name="theme-color" content="#0c231c"/>
   <script>document.documentElement.classList.add('js')</script>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
   <link rel="preload" as="image" href="cena/IMG_4987.webp"/>
-  <link rel="stylesheet" href="cena/estilo.css"/>
-  <style>
-    /* ── WHATSAPP FLOAT ── */
-    .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:11px;background:var(--green);color:#fff;padding:7px 18px 7px 7px;border-radius:999px;box-shadow:0 8px 26px rgba(0,0,0,.45);text-decoration:none;transition:transform .15s,box-shadow .2s;}
-    .wa-float:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(37,211,102,.5)}
-    .wa-face-wrap{position:relative;flex-shrink:0;line-height:0}
-    .wa-float-face{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 30%;border:2px solid #fff}
-    .wa-badge{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#128C7E;border:2px solid var(--green);display:flex;align-items:center;justify-content:center}
-    .wa-badge svg{width:11px;height:11px;fill:#fff}
-    .wa-float-text{display:flex;flex-direction:column;line-height:1.15}
-    .wa-float-text b{font-weight:800;font-size:14px}
-    .wa-float-text small{font-weight:600;font-size:11px;opacity:.92}
-    @media(max-width:480px){.wa-float-text b{font-size:13px}.wa-float-text small{font-size:10px}}
-    /* ── MODAL DE CAPTURA (antes do checkout) ── */
-    .lead-overlay{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.78);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .25s}
-    .lead-overlay.open{opacity:1;pointer-events:auto}
-    .lead-modal{position:relative;width:100%;max-width:420px;background:linear-gradient(160deg,#1a1509,#12100a 60%,#0c0c0f);border:1px solid rgba(240,180,69,.4);border-radius:20px;padding:30px 24px 24px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(14px);transition:transform .25s}
-    .lead-overlay.open .lead-modal{transform:none}
-    .lead-close{position:absolute;top:12px;right:14px;background:rgba(255,255,255,.1);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:20px;cursor:pointer;line-height:1}
-    .lead-badge{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1a1204;font-size:11px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:12px}
-    .lead-modal h3{font-size:22px;font-weight:900;margin-bottom:6px;line-height:1.2}
-    .lead-sub{font-size:14px;color:var(--muted);margin-bottom:18px;line-height:1.5}
-    #leadForm{display:flex;flex-direction:column;gap:11px}
-    #leadForm input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:13px 15px;color:#fff;font-size:15px;font-family:inherit;outline:none}
-    #leadForm input:focus{border-color:var(--gold)}
-    #leadForm input::placeholder{color:#8a8578}
-    .lead-err{color:#ff9b8f;font-size:13px;font-weight:600;display:none}
-    .lead-trust{text-align:center;font-size:12px;color:var(--muted);margin-top:14px}
-  </style>
+  <link rel="stylesheet" href="cena/escola.css"/>
   <!-- Meta Pixel Code -->
   <script>
   !function(f,b,e,v,n,t,s)
@@ -65,188 +37,149 @@
   <!-- End Meta Pixel Code -->
 </head>
 <body>
-<canvas id="mundo" data-pessoa="cena/IMG_4987.webp" aria-hidden="true"></canvas>
-
-<header>
-  <div class="nav">
-    <a href="#inicio" class="logo" aria-label="Escola da Libras, início"><img src="fotos/favicon-lorena.png" alt=""/><span>ESCOLA DA <b>LIBRAS</b></span></a>
-    <nav class="nav-links" id="navlinks" aria-label="Seções">
-      <a href="#sobre">O que é a Escola</a>
-      <a href="#cursos">Níveis</a>
-      <a href="#aula-gratis">Aula grátis</a>
-      <a href="#metodo">Prof. Lorena</a>
-      <a href="#preco">Oferta</a>
-      <a href="#duvidas">Dúvidas</a>
-    </nav>
-    <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn btn-gold">Entrar na Escola</a>
-    <button class="hamb" type="button" aria-label="Abrir menu" aria-controls="navlinks" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
-  </div>
-</header>
+<canvas id="mundo" data-paredes="NÃO SEI/NENHUM SINAL|TRAVO NA/CONVERSA|ME FALTA/SEGURANÇA" aria-hidden="true"></canvas>
+<a class="pula" href="#inicio">Pular para o conteúdo</a>
+<header><div class="nav">
+  <a href="#inicio" class="logo" aria-label="Escola da Libras, início"><img src="cena/logo.png" alt="" width="32" height="32"/><span>Escola da <b>Libras</b></span></a>
+  <nav class="nav-links" id="navlinks" aria-label="Seções">
+    <a href="#jornada">A jornada</a><a href="#metodo">O método</a><a href="#aula-gratis">Aula gratuita</a><a href="#professora">Prof. Lorena</a><a href="#preco">Matrícula</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn ouro">Quero aprender</a>
+  <button class="hamb" type="button" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+</div></header>
 
 <main>
-<!-- CENA 1: abertura -->
-<section class="cena abre" id="inicio" data-k="0,0.75">
-  <div class="palco">
-    <img class="foto-plana" src="cena/IMG_4987.webp" alt="" loading="lazy"/>
-    <div class="container">
-      <h1>Aprender Libras de verdade, finalmente do seu jeito.</h1>
-      <div>
-        <p class="sub">Do absoluto zero à fluência, com o método exclusivo <b class="gold">i+1</b> da Prof. Lorena. 100% online, no seu tempo. Mais de 12 mil alunos já passaram por aqui.</p>
-        <div class="ctas"><a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn btn-gold">Entrar na Escola</a><a href="#aula-gratis" class="btn btn-vidro">Ver aula grátis</a></div>
-      </div>
-    </div>
-  </div>
+<!-- 1. Na porta da escola -->
+<section class="abre" id="inicio" data-janela data-vao="0"><div class="miolo">
+  <div class="espaco"><img src="cena/IMG_4987.webp" alt="Prof. Lorena sorrindo e fazendo a letra L em Libras, em frente à escola"/></div>
+  <div class="texto"><h1>Aprenda Libras do zero e converse com uma pessoa surda na língua dela.</h1>
+    <p>Com o método i+1 da Prof. Lorena, você aprende passo a passo, evoluindo do básico ao avançado, mesmo que hoje não saiba nenhum sinal.</p>
+    <div class="botoes"><a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn ouro">Quero aprender Libras do zero</a><a href="#aula-gratis" class="btn borda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Assistir a uma aula gratuita</a></div>
+    <p class="calma">Garantia de 7 dias: se não for para você, devolvemos 100%.</p></div>
+</div></section>
+
+<!-- 2. Entrando -->
+<section class="cena" id="sobre" data-janela data-vao="1">
+  <div class="vao" data-p="0.3,1.75"></div>
+  <div class="fala-etapa"><h2>Toda escola tem um começo. E o seu pode ser do zero.</h2>
+    <p>Entre. Aqui você não recebe um monte de cursos soltos: encontra uma professora, uma sequência organizada e orientação para saber por onde começar, o que estudar e qual é o próximo passo.</p></div>
 </section>
 
-<!-- CENA 2: a barreira -->
-<section class="cena solto" data-k="1,2" data-passos>
-  <div class="palco"><div class="container"><div class="lado">
-    <h2>Sozinho, aprender Libras parece uma barreira.</h2>
-    <p>Você tenta por um lado, tenta pelo outro e se sente perdido, porque:</p>
-    <ul class="passos">
-      <li>Se perde com tanto <b>sinal solto</b>, sem sequência nem lógica.</li>
-      <li>Decora sinais, mas <b>trava na hora de conversar</b>.</li>
-      <li>Já fez outros cursos que <b>não deram resultado</b>.</li>
-      <li>Começa animado e <b>desiste no meio do caminho</b>.</li>
-      <li>Entende quando vê, mas <b>não consegue se comunicar sozinho</b>.</li>
-    </ul>
-    <div class="conta" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  </div></div></div>
+<!-- 3. A escada e as tres paredes -->
+<section class="cena" id="jornada" data-janela data-vao="2">
+  <div class="vao" data-p="1.8,2.7"></div>
+  <div class="fala-etapa"><h2>Três paredes travam quem tenta aprender sozinho.</h2>
+    <p>Na Escola da Libras, cada etapa derruba uma delas. Siga a luz: ela é você, subindo degrau por degrau.</p></div>
 </section>
+<ol class="etapas">
+  <li class="etapa" id="etapa-1" data-janela data-vao="3">
+    <div class="vao" data-p="3,3.92"></div>
+    <div class="fala-etapa"><div class="nivel">Etapa 01: Básico <span class="feitas" role="img" aria-label="1 de 3 paredes derrubadas"><i class="c"></i><i></i><i></i></span></div>
+      <p class="medo">Derruba a parede “Não sei nenhum sinal”</p>
+      <h3>Seus primeiros sinais</h3><p>Você começa sem precisar saber absolutamente nada.</p>
+      <ul><li>Aprende os primeiros sinais.</li><li>Aprende a cumprimentar.</li><li>Aprende a se apresentar.</li><li>Desenvolve suas primeiras interações.</li></ul>
+      <p class="chega"><span>Resultado esperado</span>Conseguir iniciar uma interação em Libras.</p></div>
+  </li>
+  <li class="etapa" id="etapa-2" data-janela data-vao="4">
+    <div class="vao" data-p="4,4.92"></div>
+    <div class="fala-etapa"><div class="nivel">Etapa 02: Intermediário <span class="feitas" role="img" aria-label="2 de 3 paredes derrubadas"><i class="c"></i><i class="c"></i><i></i></span></div>
+      <p class="medo">Derruba a parede “Travo na conversa”</p>
+      <h3>Suas primeiras conversas</h3><p>Você começa a conectar os sinais e compreender situações do cotidiano.</p>
+      <ul><li>Amplia seu vocabulário.</li><li>Aprende a fazer perguntas e responder.</li><li>Desenvolve a compreensão visual.</li><li>Pratica diálogos do dia a dia.</li></ul>
+      <p class="chega"><span>Resultado esperado</span>Participar de conversas sobre situações cotidianas.</p></div>
+  </li>
+  <li class="etapa" id="etapa-3" data-janela data-vao="5">
+    <div class="vao" data-p="5,5.92"></div>
+    <div class="fala-etapa"><div class="nivel">Etapa 03: Avançado <span class="feitas" role="img" aria-label="3 de 3 paredes derrubadas"><i class="c"></i><i class="c"></i><i class="c"></i></span></div>
+      <p class="medo">Derruba a parede “Me falta segurança”</p>
+      <h3>Mais autonomia para se comunicar</h3><p>Você aprofunda seus conhecimentos e desenvolve maior segurança para interagir.</p>
+      <ul><li>Compreende diálogos mais elaborados.</li><li>Expressa sentimentos e opiniões.</li><li>Entende expressões faciais e corporais.</li><li>Pratica conversas mais completas.</li></ul>
+      <p class="chega"><span>Resultado esperado</span>Comunicar-se com mais autonomia e confiança.</p></div>
+  </li>
+</ol>
+<section class="destino" data-janela data-vao="6"><div class="vao" data-p="6,6.9"></div><div class="miolo">
+  <figure><img src="cena/IMG_5027.webp" alt="Prof. Lorena e Neto, frente a frente, sorrindo e sinalizando em Libras" width="1100" height="1065" loading="lazy"/></figure>
+  <div class="fala-etapa"><div class="nivel">Caminho livre <span class="feitas" role="img" aria-label="3 de 3 paredes derrubadas"><i class="c"></i><i class="c"></i><i class="c"></i></span></div>
+    <h2>Conversar com uma pessoa surda na língua dela.</h2>
+    <p>Imagine conhecer uma pessoa surda, entender o que ela está dizendo, responder, compartilhar histórias e construir uma conexão por meio da Libras.</p>
+    <p><strong>É para isso que a Escola da Libras existe.</strong></p>
+    <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn ouro">Quero aprender Libras</a></div>
+</div></section>
 
-<!-- CENA 3: o paredao vira caminho -->
-<section class="cena degraus" id="sobre" data-k="3,4.2">
-  <div class="palco"><div class="container"><div class="lado">
-    <h2>Com a Escola da Libras, você encontra o caminho.</h2>
-    <p>O que era barreira vira degrau. A Escola reúne todos os cursos, do básico ao avançado, no seu ritmo e com apoio de verdade.</p>
-    <ul class="lista">
-      <li><strong>Método i+1:</strong> um sinal novo de cada vez, de forma simples e gradual.</li>
-      <li><strong>Cursos sequenciais, passo a passo,</strong> com tudo o que você precisa para chegar à fluência.</li>
-      <li><strong>Milhares de alunos</strong> com o mesmo objetivo que você.</li>
-    </ul>
-  </div></div></div>
-</section>
+<!-- 4. O metodo -->
+<section class="sec claro metodo" id="metodo"><div class="miolo">
+  <div class="topo"><h2>Você aprende algo novo a partir daquilo que já conhece.</h2><p>Esse é o método i+1 da Prof. Lorena. Cada aula acrescenta só um pouco ao que você já domina.</p></div>
+  <div class="conta"><p><b class="s">i</b><span>É o que você <strong>já sabe</strong>.</span></p><p><b class="s m">+1</b><span>É o <strong>próximo aprendizado</strong>, um pouco além do que você já domina.</span></p></div>
+  <ol class="escada">
+      <li><span class="barra" style="--n:0" aria-hidden="true"><b>+1</b></span><div><small>Primeiro aprendizado</small><strong>Você aprende a cumprimentar.</strong></div></li>
+      <li><span class="barra" style="--n:1" aria-hidden="true"><i></i><b>+1</b></span><div><small>Próximo aprendizado</small><strong>Aprende a se apresentar.</strong></div></li>
+      <li><span class="barra" style="--n:2" aria-hidden="true"><i></i><b>+1</b></span><div><small>Próximo aprendizado</small><strong>Aprende a perguntar o nome de alguém.</strong></div></li>
+      <li><span class="barra" style="--n:3" aria-hidden="true"><i></i><b>+1</b></span><div><small>Próximo aprendizado</small><strong>Aprende a compreender a resposta.</strong></div></li>
+      <li class="fim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 012 2v10a2 2 0 01-2 2h-8l-6 5v-5H4a2 2 0 01-2-2V5a2 2 0 012-2z"/></svg><div><small>Resultado</small><strong>Você começa a construir uma conversa.</strong></div></li>
+  </ol>
+</div></section>
 
-<!-- CENA 4: tres niveis, tres barreiras que caem -->
-<section class="cena niveis" id="cursos" data-k="5,7" data-passos>
-  <div class="palco"><div class="container"><div class="lado">
-    <h2>A cada nível, uma barreira a menos.</h2>
-    <ul class="passos">
-      <li><h3>Básico</h3><p>Cai a barreira do começo. Você parte do absoluto zero, mesmo sem nunca ter tido contato com Libras.</p></li>
-      <li><h3>Intermediário</h3><p>Cai a barreira de travar na conversa. Você pratica com aulas gravadas e encontros ao vivo.</p></li>
-      <li><h3>Avançado</h3><p>Cai a barreira de não conseguir se comunicar sozinho. Você leva a base para atuar como intérprete e certificado de 350h ao concluir a formação.</p></li>
-    </ul>
-    <div class="conta" aria-hidden="true"><i></i><i></i><i></i></div>
-  </div></div></div>
-</section>
+<!-- 5. Aula gratuita -->
+<section class="sec" id="aula-gratis"><div class="miolo">
+  <div class="topo"><h2>Descubra como é aprender Libras com a Prof. Lorena.</h2><p>Assista a uma aula gratuita e sinta o método na prática, antes de entrar.</p></div>
+  <div class="video-box" data-yt="Yxt2RgH5WaM"><img src="cena/aula.webp" alt="Prof. Lorena sorrindo" width="1200" height="675" loading="lazy"/><button class="video-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Assistir à aula</button></div>
+  <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn ouro depois">Quero aprender com a Prof. Lorena</a>
+</div></section>
 
-<!-- AULA GRATIS -->
-<section class="sec" id="aula-gratis" data-k="8"><div class="container">
-  <div class="topo meio"><h2>Veja uma aula gratuita e entenda o método</h2><p>Assista a uma amostra do curso e sinta na prática como o método i+1 funciona.</p></div>
-  <div class="mostra"><div class="tablet" data-3d>
-    <div class="video-box" data-yt="Yxt2RgH5WaM">
-      <img src="fotos/IMG_4977.jpg" alt="Prof. Lorena na aula gratuita de Libras" loading="lazy" style="object-position:center 36%"/>
-      <button class="video-play" type="button" aria-label="Assistir à aula gratuita"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
-      <div class="video-hint">Clique para assistir à aula gratuita</div>
-    </div>
-  </div></div>
-  <div class="falas mostra">
-      <article class="fala painel" data-3d><p>“Quero ser intérprete de Libras, amo essa profissão, mas notei que muitos cursos só têm teoria, nada de prática. Com a Lorena foi diferente: aprendi a me comunicar muito melhor.”</p><div class="quem"><img src="fotos/depoimento-jeferson.jpg" alt="" loading="lazy"/><div><b>Jeferson de Oliveira</b>Futuro intérprete<div class="estrelas" role="img" aria-label="4 de 5 estrelas">★★★★<s>★</s></div></div></div></article>
-      <article class="fala painel" data-3d><p>“Fiz Letras-Libras na faculdade e confesso que não aprendi nada de Libras. Mas com o curso da Lorena consegui me comunicar com os surdos e ter mais desempenho para atuar como intérprete futuramente.”</p><div class="quem"><img src="fotos/depoimento-idaene.jpg" alt="" loading="lazy"/><div><b>Idaene</b>Pedagoga<div class="estrelas" role="img" aria-label="4 de 5 estrelas">★★★★<s>★</s></div></div></div></article>
-      <article class="fala painel" data-3d><p>“A Lorena realmente ensina Libras de forma objetiva. Amei o método — depois de 2 aulas já consegui me comunicar com os surdos.”</p><div class="quem"><img src="fotos/depoimento-sthefanie.jpg" alt="" loading="lazy"/><div><b>Sthefanie</b>Aluna da Escola<div class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★<s></s></div></div></div></article>
+<!-- 6. A professora -->
+<section class="sec claro" id="professora"><div class="miolo prof">
+  <figure><img src="cena/IMG_4966.webp" alt="Prof. Lorena sorrindo, com uma xícara nas mãos" loading="lazy" width="850" height="1400"/></figure>
+  <div><h2>Conheça a professora que vai acompanhar sua evolução.</h2><h3>Prof. Lorena, fundadora da Escola da Libras</h3>
+    <p>Ela ensina quem está começando do absoluto zero, e também quem já tinha desistido de aprender.</p>
+    <ul><li>Intérprete e professora de Libras, com mais de <strong>15 anos de experiência</strong>.</li><li>Já ajudou <strong>mais de 12 mil alunos</strong> em todo o Brasil.</li><li>Criadora do <strong>método i+1 da Escola</strong>, que aplica o Input Compreensível ao ensino de Libras.</li></ul></div>
+</div></section>
+
+<!-- 7. Alunos -->
+<section class="sec alunos" id="alunos"><div class="miolo">
+  <div class="topo"><h2>Eles também começaram com os primeiros sinais.</h2></div>
+  <img class="turma" src="cena/alunos.webp" alt="Alunos praticando sinais em uma aula presencial" loading="lazy" width="560" height="470"/>
+  <div class="falas">
+      <figure class="fala maior"><blockquote>“A Lorena realmente ensina Libras de forma objetiva. Amei o método — depois de 2 aulas já consegui me comunicar com os surdos.”</blockquote><figcaption class="quem"><img src="fotos/depoimento-sthefanie.jpg" alt="" width="48" height="48" loading="lazy"/><div><b>Sthefanie</b>Aluna da Escola <span class="nota" role="img" aria-label="5 de 5 estrelas">★★★★★<s></s></span></div></figcaption></figure>
+      <figure class="fala"><blockquote>“Fiz Letras-Libras na faculdade e confesso que não aprendi nada de Libras. Mas com o curso da Lorena consegui me comunicar com os surdos e ter mais desempenho para atuar como intérprete futuramente.”</blockquote><figcaption class="quem"><img src="fotos/depoimento-idaene.jpg" alt="" width="48" height="48" loading="lazy"/><div><b>Idaene</b>Pedagoga <span class="nota" role="img" aria-label="4 de 5 estrelas">★★★★<s>★</s></span></div></figcaption></figure>
+      <figure class="fala"><blockquote>“Quero ser intérprete de Libras, amo essa profissão, mas notei que muitos cursos só têm teoria, nada de prática. Com a Lorena foi diferente: aprendi a me comunicar muito melhor.”</blockquote><figcaption class="quem"><img src="fotos/depoimento-jeferson.jpg" alt="" width="48" height="48" loading="lazy"/><div><b>Jeferson de Oliveira</b>Futuro intérprete <span class="nota" role="img" aria-label="4 de 5 estrelas">★★★★<s>★</s></span></div></figcaption></figure>
+  <p class="acao"><a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn ouro">Eu também quero aprender Libras</a></p>
   </div>
 </div></section>
 
-<!-- LORENA -->
-<section class="sec" id="metodo"><div class="container">
-  <div class="lorena painel">
-    <figure data-sobe><img src="cena/IMG_4966.webp" alt="Prof. Lorena sorrindo, com uma xícara nas mãos" loading="lazy"/></figure>
-    <div class="txt">
-      <h2>Quem vai te guiar até a fluência</h2>
-      <h3>Prof. Lorena, fundadora da Escola da Libras</h3>
-      <ul class="lista">
-        <li>Intérprete e professora de Libras, com mais de <strong>15 anos de experiência</strong>.</li>
-        <li>Já ajudou <strong>mais de 12 mil alunos</strong> em todo o Brasil.</li>
-        <li>Criadora do <strong>método exclusivo i+1</strong>: o Input Compreensível aplicado pela primeira vez à Libras.</li>
-        <li>Levou do <strong>absoluto zero à fluência</strong> alunos que já tinham desistido de aprender.</li>
-      </ul>
-    </div>
+<!-- 8. Dentro da escola -->
+<section class="sec claro" id="cursos"><div class="miolo">
+  <div class="topo"><h2>O que você encontra dentro da escola</h2><p>Tudo o que apoia você em cada etapa da jornada. Estes são alguns dos primeiros módulos:</p></div>
+  <div class="modulos"><img src="cena/modulo-1.webp" alt="Módulo: Comece por aqui" width="312" height="290" loading="lazy"/><img src="cena/modulo-2.webp" alt="Módulo: Cumprimentos e apresentação pessoal" width="312" height="290" loading="lazy"/><img src="cena/modulo-3.webp" alt="Módulo: Pronomes e estado civil" width="312" height="290" loading="lazy"/><img src="cena/modulo-4.webp" alt="Módulo: Família" width="312" height="290" loading="lazy"/></div>
+  <dl class="recursos"><div><dt>Formação do básico ao avançado</dt><dd>Três níveis em uma trilha sequencial.</dd></div><div><dt>Aulas gravadas</dt><dd>Para assistir quando e onde quiser.</dd></div><div><dt>Aulas ao vivo</dt><dd>Encontros para conversar e tirar dúvidas.</dd></div><div><dt>Atividades práticas</dt><dd>Prática guiada de conversação.</dd></div><div><dt>Comunidade</dt><dd>O Clã da Libras, para praticar com outros alunos.</dd></div><div><dt>Suporte</dt><dd>A equipe responde às suas dúvidas.</dd></div><div><dt>Certificado</dt><dd>350h ao concluir a formação.</dd></div><div><dt>Curso complementar</dt><dd>Preparatório profissional, com a base para atuar como intérprete.</dd></div></dl>
+  <div class="bonus"><h3>E três bônus para complementar</h3><ul><li><img src="fotos/bonus-traduz.jpg" alt="" width="72" height="92" loading="lazy"/><div><b>Lorena Traduz, sua IA de Libras</b><p>Adapta frases para o contexto real da Libras e ajuda você a estudar, 24 horas por dia.</p></div></li><li><img src="fotos/bonus-datilologia.jpg" alt="" width="72" height="92" loading="lazy"/><div><b>Dominando a Datilologia</b><p>O alfabeto manual para soletrar nomes, lugares e palavras que ainda não têm sinal.</p></div></li><li><img src="fotos/bonus-musica.jpg" alt="" width="72" height="92" loading="lazy"/><div><b>A base da Tradução de Música</b><p>Como transmitir ritmo, emoção e sentido com o corpo e a expressão.</p></div></li></ul></div>
+</div></section>
+
+<!-- 9. Matricula -->
+<section class="sec" id="preco"><div class="miolo">
+  <div class="topo"><h2>Seu primeiro passo para aprender Libras começa aqui.</h2></div>
+  <div class="oferta">
+    <div class="inclui"><h3>Sua matrícula inclui</h3><ul><li>Formação completa<span>Básico, Intermediário e Avançado, com certificado de 350h.</span></li><li>Aulas gravadas e ao vivo<span>Prática guiada de conversação e tira-dúvidas com a equipe.</span></li><li>Preparatório profissional<span>Base para atuar como intérprete de Libras.</span></li><li>Comunidade Clã da Libras e suporte</li><li>Três bônus<span>Lorena Traduz, Datilologia e Tradução de Música.</span></li></ul></div>
+    <div class="compra"><p class="de">Investimento</p><p class="valor"><small>12x de</small> R$ 41,06</p><p>ou <strong>R$ 397,00 à vista</strong></p>
+      <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn " id="btnComprar">Quero entrar na Escola da Libras</a>
+      <p class="gar"><strong>Garantia incondicional de 7 dias.</strong> Se não for para você, devolvemos 100% do valor.</p><p class="leve" style="margin-top:12px">Pagamento em ambiente seguro. Parcelamento com acréscimo.</p></div>
   </div>
 </div></section>
 
-<!-- MODULOS + BONUS -->
-<section class="sec" data-k="9"><div class="container">
-  <div class="topo"><h2>Técnicas para você se comunicar com os surdos</h2><p>Os módulos seguem a sequência certa, do zero à fluência.</p></div>
-  <div class="mostra"><div class="modulos"><img data-3d src="cena/modulo-1.webp" alt="Módulo: Comece por aqui" loading="lazy"/><img data-3d src="cena/modulo-2.webp" alt="Módulo: Cumprimentos e apresentação pessoal" loading="lazy"/><img data-3d src="cena/modulo-3.webp" alt="Módulo: Pronomes e estado civil" loading="lazy"/><img data-3d src="cena/modulo-4.webp" alt="Módulo: Família" loading="lazy"/></div>
-  <div class="acao"><a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn btn-gold">Quero acelerar meu progresso</a></div>
-</div></section>
-
-<section class="sec"><div class="container">
-  <div class="topo"><h2>Além dos cursos, você leva três bônus</h2></div>
-  <div class="bonus mostra">
-    <article class="painel" data-3d><img src="fotos/bonus-traduz.jpg" alt="" loading="lazy"/><div><h3>Lorena Traduz, sua IA de Libras</h3><p>Acesso à nossa inteligência artificial que adapta qualquer frase para o contexto real da Libras — e ainda te ajuda a estudar as leis e a formação da profissão. Um tutor à sua disposição 24 horas por dia.</p></div></article>
-    <article class="painel" data-3d><img src="fotos/bonus-datilologia.jpg" alt="" loading="lazy"/><div><h3>Dominando a Datilologia</h3><p>A datilologia é o alfabeto manual da Libras — a arte de soletrar nomes, lugares e palavras que ainda não têm sinal. Domine cada letra com fluência e nunca mais trave no meio de uma conversa.</p></div></article>
-    <article class="painel" data-3d><img src="fotos/bonus-musica.jpg" alt="" loading="lazy"/><div><h3>A base da Tradução de Música</h3><p>Interpretar música em Libras vai muito além dos sinais: é transmitir ritmo, emoção e sentido com o corpo e a expressão. Aprenda a base para traduzir canções e emocionar a comunidade surda.</p></div></article>
+<!-- 10. Duvidas -->
+<section class="sec" id="duvidas" style="padding-top:0"><div class="miolo">
+  <div class="topo"><h2>Ficou alguma dúvida?</h2></div>
+  <div class="faq">
+      <div class="faq-item"><button class="faq-q" type="button">Nunca estudei Libras. Vou conseguir acompanhar?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Sim. A Escola foi feita para quem começa do absoluto zero. A trilha é sequencial, e cada conteúdo novo parte do que você já conhece.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Preciso conhecer algum sinal?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Não. As primeiras aulas começam pelos primeiros sinais, pelos cumprimentos e pela apresentação pessoal.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Como funciona o método i+1?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>O “i” é o que você já sabe. O “+1” é o próximo aprendizado, só um pouco além disso. Assim, você avança um passo de cada vez, sem pular etapas.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Posso estudar pelo celular?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Sim. A Escola é 100% online, e você pode acessar pelo navegador do celular ou do computador.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Posso aprender no meu ritmo?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Sim. As aulas gravadas ficam disponíveis para você assistir quando e onde quiser.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Como funcionam as aulas ao vivo?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>São encontros online para praticar a conversação, com prática guiada, e tirar dúvidas com a equipe.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Recebo certificado?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Sim. Ao concluir a formação, você recebe certificado de 350h. O certificado não substitui os requisitos legais da profissão de intérprete.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Como funciona a garantia?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Você tem 7 dias de garantia incondicional. Se não for para você, devolvemos 100% do valor.</p></div></div>
+      <div class="faq-item"><button class="faq-q" type="button">Como faço para tirar dúvidas?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Dentro da Escola, você conta com suporte e com a comunidade Clã da Libras para praticar e ser respondido pela equipe.</p></div></div>
   </div>
-</div></section>
-
-<!-- OFERTA -->
-<section class="sec" id="preco"><div class="container mostra">
-  <div class="oferta painel" data-3d>
-    <div>
-      <h2>Ao entrar na Escola, você leva tudo isto junto</h2>
-      <ul class="inclui">
-        <li><b>Curso completo: Básico, Intermediário e Avançado</b><span>Do absoluto zero à fluência, com certificado de 350h.</span></li>
-        <li><b>Aulas ao vivo e conversação</b><span>Prática guiada e tira-dúvidas com a equipe.</span></li>
-        <li><b>Preparatório profissional</b><span>Base para atuar como intérprete de Libras.</span></li>
-        <li><b>Comunidade Clã da Libras + bônus</b><span>Networking, materiais e sinais do cotidiano.</span></li>
-      </ul>
-    </div>
-    <div class="compra">
-      <div class="cond">Condição especial por tempo limitado</div>
-      <p>Deixe seus dados e veja a oferta completa no checkout seguro.</p>
-      <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn btn-gold" id="btnComprar">Sim! Quero entrar na Escola</a>
-      <div class="conf"><span>Compra segura</span><span>7 dias de garantia</span><span>Nota 4,9 de 5</span></div>
-    </div>
-  </div>
-  <div class="garantia painel"><div class="sete" aria-hidden="true">7</div><div><h3>Garantia incondicional de 7 dias</h3><p>Assista às aulas e sinta o método. Se em 7 dias você achar que não é para você, devolvemos 100% do seu investimento, sem burocracia.</p></div></div>
-</div></section>
-
-<!-- DUVIDAS -->
-<section class="sec" id="duvidas" data-k="9.3"><div class="container">
-  <div class="topo meio"><h2>Ainda tem alguma dúvida?</h2></div>
-  <div class="faq painel">
-      <div class="faq-item"><button class="faq-q" type="button">Nunca tive contato com Libras. Consigo acompanhar?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Sim! A Escola foi feita para começar do absoluto zero. A trilha é sequencial e o método i+1 apresenta um sinal novo de cada vez, de forma simples e gradual.</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">As aulas são ao vivo ou gravadas?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Você tem aulas gravadas para assistir quando e onde quiser, no seu ritmo — e também encontros ao vivo para praticar e tirar dúvidas.</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">Recebo certificado?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Sim. Ao concluir a formação você recebe certificado de 350h, com base profissional em tradução e interpretação.</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">E se eu não gostar?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Você tem 7 dias de garantia incondicional. Se não for para você, devolvemos 100% do valor.</p></div></div>
-      <div class="faq-item"><button class="faq-q" type="button">Como faço para tirar dúvidas?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><div class="faq-a"><p>Dentro da Escola você conta com suporte e com a comunidade Clã da Libras para praticar e ser respondido pela equipe.</p></div></div>
-  </div>
-  <div class="acao"><a href="https://chat.whatsapp.com/LoPTCaxnrN922JMQaSQVWx" target="_blank" rel="noopener" class="btn btn-vidro">Falar com a equipe</a></div>
-</div></section>
-
-<!-- CENA FINAL: o topo -->
-<section class="cena final" data-k="9.45,10">
-  <div class="palco"><div class="container">
-    <h2>Sua nova vida começa hoje</h2>
-    <p>Eu acredito em você.</p>
-    <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn btn-gold">Entrar na Escola da Libras</a>
-  </div></div>
-</section>
-</main>
-
-<footer>
-  <div class="container">
-    <div class="fsocials">
-      <a href="https://www.instagram.com/nerdsdalibras" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92C8.42 2.17 8.8 2.16 12 2.16zm0 3.68A6.16 6.16 0 1012 18.16 6.16 6.16 0 0012 5.84zm0 10.16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
-      <a href="https://www.youtube.com/@nerdsdalibras" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.09-2.09C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.51A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.09c1.88.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.09A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.27 3.6z"/></svg></a>
-      <a href="https://www.tiktok.com/@nerds.da.libras" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 11-2.88-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.34 6.34V8.69a8.17 8.17 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg></a>
-    </div>
-    <p>© 2026 Escola da Libras · Nerds da Libras LTDA · Prof. Lorena</p>
-    <p style="margin-top:6px">Presente em todo o Brasil</p>
-  </div>
-</footer>
-
+  <div class="ajuda">
 <a href="https://wa.me/5534991855624?text=Oi%2C%20Prof.%20Lorena!%20Vim%20pela%20p%C3%A1gina%20da%20Escola%20da%20Libras%20%F0%9F%92%9B" target="_blank" rel="noopener" class="wa-float">
   <span class="wa-face-wrap">
     <img class="wa-float-face" src="fotos/lorena-avatar.jpg" alt="Prof. Lorena"/>
@@ -254,6 +187,27 @@
   </span>
   <span class="wa-float-text"><b>Fale diretamente comigo</b><small>Prof. Lorena · WhatsApp</small></span>
 </a>
+    <a href="https://chat.whatsapp.com/LoPTCaxnrN922JMQaSQVWx" target="_blank" rel="noopener" class="btn borda">Falar com a equipe</a>
+  </div>
+</div></section>
+
+<!-- 11. Fechamento -->
+<section class="fecho" data-janela data-vao="6"><div class="vao" data-p="6.95,7"></div><div class="miolo">
+  <div class="espaco"><img src="cena/IMG_4987.webp" alt="Prof. Lorena fazendo a letra L em Libras" loading="lazy"/></div>
+  <div class="texto"><h2>Toda conversa começa com um primeiro sinal.</h2>
+  <p>Hoje, talvez você ainda não saiba nenhum sinal. Mas imagine o dia em que uma pessoa surda começar uma conversa com você e você conseguir entender e responder na língua dela.</p><p>Essa é a experiência que queremos ajudar você a construir.</p>
+  <a href="https://pay.kiwify.com.br/1sIyvVL" target="_blank" rel="noopener" class="btn ouro">Quero começar minha jornada na Libras</a></div>
+</div></section>
+</main>
+
+<footer>
+    <div class="fsocials">
+      <a href="https://www.instagram.com/nerdsdalibras" target="_blank" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.01-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92C8.42 2.17 8.8 2.16 12 2.16zm0 3.68A6.16 6.16 0 1012 18.16 6.16 6.16 0 0012 5.84zm0 10.16a4 4 0 110-8 4 4 0 010 8zm6.41-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/></svg></a>
+      <a href="https://www.youtube.com/@nerdsdalibras" target="_blank" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.09-2.09C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.51A3 3 0 00.5 6.2 31 31 0 000 12a31 31 0 00.5 5.8 3 3 0 002.1 2.09c1.88.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.09A31 31 0 0024 12a31 31 0 00-.5-5.8zM9.6 15.6V8.4l6.27 3.6z"/></svg></a>
+      <a href="https://www.tiktok.com/@nerds.da.libras" target="_blank" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 11-2.88-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 106.34 6.34V8.69a8.17 8.17 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg></a>
+    </div>
+  <p>© 2027 Escola da Libras · Nerds da Libras LTDA · Prof. Lorena</p><p>Presente em todo o Brasil</p>
+</footer>
 
 <!-- ═══════════ MODAL DE CAPTURA (antes do checkout) ═══════════ -->
 <div class="lead-overlay" id="leadOverlay" aria-hidden="true">
@@ -358,7 +312,7 @@
   });
 </script>
 <script src="js/tracking.js"></script>
-<script src="cena/mundo.js"></script>
-<script src="cena/pagina.js"></script>
+<script src="cena/escola.js"></script>
+<script src="cena/escola-pagina.js"></script>
 </body>
 </html>
